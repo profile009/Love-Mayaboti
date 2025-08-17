@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তোমার অচিন মানুষ</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e, #ffb3b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Heart Animation */
+        .heart-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 2rem 0;
+        }
+
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 90px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            position: absolute;
+            content: "";
+            left: 50px;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.6);
+        }
+
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Message Section */
+        .message-section {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .message-section:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa3a3, #ff6b6b);
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.2;
+            animation: gradientBG 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        .message-section h2 {
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .message-section p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-align: justify;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Promise Section */
+        .promises {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 3rem auto;
+            max-width: 1200px;
+        }
+
+        .promise-card {
+            background: rgba(30, 30, 60, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 280px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .promise-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 107, 107, 0.5);
+        }
+
+        .promise-card i {
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .promise-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        .promise-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Activity Buttons */
+        .activity-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem auto;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .activity-btn {
+            position: relative;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            background: none;
+            padding: 0;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 107, 107, 0.7);
+        }
+
+        .activity-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .activity-btn:hover img {
+            transform: scale(1.1);
+        }
+
+        .activity-btn .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            color: white;
+            text-align: center;
+        }
+
+        .activity-btn h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .activity-btn p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Story Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 107, 107, 0.2);
+            position: relative;
+            border: 2px solid #ff6b6b;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+            color: white;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-size: 2.2rem;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .modal-body p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.3);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.6);
+            transform: rotate(90deg);
+        }
+
+        /* Final Message */
+        .final-message {
+            text-align: center;
+            margin: 5rem auto;
+            padding: 3rem;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .final-message:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        .final-message h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .final-message p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Button */
+        .love-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 25px rgba(255, 107, 107, 0.5);
+            margin-top: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .love-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 35px rgba(255, 107, 107, 0.7);
+            background: linear-gradient(45deg, #ff5252, #ff6b6b);
+        }
+
+        .love-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .love-button:hover:before {
+            left: 100%;
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart-float {
+            position: absolute;
+            opacity: 0;
+            animation: float 6s ease-in infinite;
+            color: #ff6b6b;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Animations */
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            25% { transform: translate(-50%, -50%) scale(1.1); }
+            50% { transform: translate(-50%, -50%) scale(1); }
+            75% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 107, 107, 0.3), 0 0 20px rgba(255, 142, 142, 0.3);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 107, 107, 0.6), 0 0 30px rgba(255, 142, 142, 0.6);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+                top: 100%;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                top: -20%;
+            }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message-section {
+                padding: 1.5rem;
+                margin: 1.5rem;
+            }
+            
+            .promises {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .promise-card {
+                width: 90%;
+            }
+            
+            .activity-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .modal-image {
+                height: 200px;
+            }
+            
+            .final-message {
+                padding: 2rem 1rem;
+                margin: 3rem 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="header">
+        <h1>তোমার জন্য আমার হৃদয়</h1>
+        <p>প্রথমেই আগের সব কিছুর জন্য আমি ক্ষমা চাইছি 🙏🙏 ধরে নিচ্চি সব ভুল আমারই ছিলো 🙏🙏</p>
+        <p>প্লিজ ক্ষমা করে দিও 🙏🙏 আর এই লিখা টা সম্পুর্ন পড়ো 🙏🙏</p>
+        <p>একটি বিশেষ বার্তা শুধুমাত্র তোমার জন্য... যেখানে আমাদের সম্ভাব্য সুন্দর ভবিষ্যতের ছবি আঁকা হয়েছে</p>
+    </div>
+    
+    <div class="heart-container">
+        <div class="heart"></div>
+    </div>
+    
+    <div class="message-section">
+        <h2>মায়াবতী,😘</h2>
+        <p>আজ এই ডিজিটাল পাতায় লিখতে বসেছি আমার মনের গভীরতম অনুভূতিগুলো। তুমি জানো কি, প্রতিটি সকালে চোখ খুলে প্রথম যে নামটি আমার মনে আসে, সেটি তোমার? প্রতিটি রাতের স্বপ্নে যে মুখটি ভাসে, সেটি তোমার?</p>
+        
+        <p>তোমাকে ভালোবাসি বলে শুধু এই কথাটি বলতে চাই না। বলতে চাই, তুমি যদি আমার জীবনে আসো, আমি প্রতিটি মুহূর্তে তোমাকে অনুভব করাবো যে তুমি কতটা বিশেষ। প্রতিটি দিন হবে আমাদের জন্য নতুন এক অধ্যায়, নতুন এক সুখের গল্প।</p>
+        
+        <p>তোমার প্রতিটি হাসি, প্রতিটি আবদার, প্রতিটি অনুভূতি - সবই আমার কাছে অমূল্য হবে। আমি প্রতিজ্ঞা করছি, তুমি যদি আমাকে তোমার জীবনের অংশ করে নাও, আমি...</p>
+    </div>
+    
+    <div class="promises">
+        <div class="promise-card">
+            <i class="fas fa-heart"></i>
+            <h3>ভালোবাসা</h3>
+            <p>প্রতিদিন নতুন করে ভালোবাসবো, প্রতিটি মুহূর্তে অনুভব করাবো আমার ভালোবাসা</p>
+        </div>
+        
+        <div class="promise-card">
+            <i class="fas fa-hands-helping"></i>
+            <h3>সহযোগিতা</h3>
+            <p>জীবনের প্রতিটি পদক্ষেপে পাশে থাকবো, সমস্ত সংগ্রামে সহযোদ্ধা হবো</p>
+        </div>
+        
+        <div class="promise-card">
+            <i class="fas fa-laugh-beam"></i>
+            <h3>সুখ</h3>
+            <p>তোমার মুখে হাসি ফুটানোর জন্য সবকিছু করবো, প্রতিটি দিন হবে আনন্দময়</p>
+        </div>
+        
+        <div class="promise-card">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>যত্ন</h3>
+            <p>তোমার ছোটখাটো ইচ্ছেগুলোকেও প্রাধান্য দেবো, সবসময় যত্ন নেবো</p>
+        </div>
+    </div>
+    
+    <div class="message-section">
+        <h2>আমাদের সম্ভাব্য গল্প</h2>
+        <p>মনে করো, একসাথে বসে সূর্যাস্ত দেখছি আমরা। হাত ধরে হেঁটে যাচ্ছি অজানা কোনো পথে। রাতের নীরবতায় গল্প করছি আমাদের ভবিষ্যৎ নিয়ে। সকালবেলা একসাথে কফির কাপে চুমুক দিচ্ছি। এগুলো শুধু কল্পনা নয়, হতে পারে আমাদের বাস্তবতা যদি তুমি রাজি হও।</p>
+        
+        <p>তোমার সাথে কাটানো প্রতিটি মুহূর্ত হবে আমার জন্য স্বর্গীয়। তুমি যদি আমার জীবনে আসো, আমি প্রতিজ্ঞা করছি, আমাদের গল্প হবে সবচেয়ে সুন্দর, সবচেয়ে মধুর।</p>
+        <p>নিচের ছবি গুলাতে ক্লিক করো </p>
+    </div>
+    
+    <div class="activity-buttons">
+        <button class="activity-btn" data-story="walking">
+            <img src="hata.webp" alt="Walking together">
+            <div class="overlay">
+                <h3>একসাথে হাঁটা</h3>
+                <p>হাত ধরে অজানা পথে</p>
+            </div>
+        </button>
+        
+        <button class="activity-btn" data-story="sunset">
+            <img src="surjo.webp" alt="Sunset view">
+            <div class="overlay">
+                <h3>সূর্যাস্ত দেখা</h3>
+                <p>প্রকৃতির সৌন্দর্য উপভোগ</p>
+            </div>
+        </button>
+        
+        <button class="activity-btn" data-story="coffee">
+            <img src="cofee.jpg" alt="Morning coffee">
+            <div class="overlay">
+                <h3>সকালের কফি</h3>
+                <p>দিনের শুরুটা একসাথে</p>
+            </div>
+        </button>
+        
+        <button class="activity-btn" data-story="adventure">
+            <img src="images.jpg" alt="Adventure">
+            <div class="overlay">
+                <h3>অ্যাডভেঞ্চার</h3>
+                <p>নতুন অভিজ্ঞতা একসাথে</p>
+            </div>
+        </button>
+    </div>
+    
+    <!-- Story Modals -->
+    <div id="walkingStory" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>একসাথে হাঁটা</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img src="hata 1.jpg" alt="Walking together" class="modal-image">
+                <p>প্রিয়তমা, আমি কল্পনা করি আমাদের একসাথে হাঁটার মুহূর্তগুলোর। সন্ধ্যার নরম আলোয় যখন আমরা হাত ধরে হাঁটব, প্রতিটি পদক্ষেপে অনুভব করব একে অপরের উপস্থিতি।</p>
+                
+                <p>সমুদ্রের কিনারে বালির উপর আমাদের পায়ের ছাপ পাশাপাশি থাকবে, ঠিক যেমন আমাদের জীবনও পাশাপাশি এগিয়ে যাবে। হাঁটার সময় তুমি যদি ক্লান্ত হয়ে পড়ো, আমি তোমাকে পিঠে চড়িয়ে নিয়ে যাব।</p>
+                
+                <p>প্রতিটি পথচলা হবে আমাদের জন্য নতুন এক অভিজ্ঞতা। শহরের অলিগলিতে, পার্কের পথে, পাহাড়ের ট্রেইলে - সবখানেই আমরা একসাথে হাঁটব, গল্প করব, হাসব।</p>
+                
+                <p>তুমি কি আমার সাথে এই সুন্দর পথচলায় রাজি?</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="sunsetStory" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>সূর্যাস্ত দেখা</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img src="surjo1.jpg" alt="Sunset view" class="modal-image">
+                <p>প্রিয়, সূর্যাস্তের সময়টা সবচেয়ে রোমান্টিক মুহূর্ত। আমি চাই আমরা একসাথে বসে সূর্য ডুবে যাওয়া দেখি, যখন আকাশ লাল-কমলা-গোলাপি রঙে রাঙা হয়ে ওঠে।</p>
+                
+                <p>সমুদ্রের ধারে বালির উপর বসে তুমি আমার কাঁধে মাথা রেখে এই প্রাকৃতিক সৌন্দর্য উপভোগ করবে। আমি তোমার চুলে হাত বুলিয়ে দেব, আর আমরা নীরবে উপভোগ করব এই শান্ত মুহূর্ত।</p>
+                
+                <p>প্রতিটি সূর্যাস্ত আমাদের জন্য হবে বিশেষ, কারণ সেটি আমরা একসাথে দেখব। সূর্য যখন ডুবে যায়, তখন আমরা পরস্পরের চোখে চোখ রেখে বলব - "আমি তোমাকে ভালোবাসি"।</p>
+                
+                <p>তুমি কি আমার সাথে এই রোমান্টিক মুহূর্তগুলো ভাগ করে নেবে?</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="coffeeStory" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>সকালের কফি</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img src="cofee.jpg" alt="Morning coffee" class="modal-image">
+                <p>প্রিয়, সকালটা শুরু হবে আমাদের একসাথে কফি পান করার মধ্য দিয়ে। আমি প্রতিদিন সকালে তোমার জন্য কফি বানাবো, ঠিক যেমন তুমি পছন্দ করো।</p>
+                
+                <p>ব্যালকনিতে বসে আমরা একসাথে কফির কাপে চুমুক দেব, আর দিনের পরিকল্পনা করব। তুমি যদি কফি পছন্দ না করো, আমি তোমার জন্য চা বানিয়ে দেব - ঠিক যেভাবে তুমি ভালোবাসো।</p>
+                
+                <p>এই ছোট্ট মুহূর্তগুলোই আমাদের দিনকে বিশেষ করে তুলবে। কফির সুগন্ধের মধ্যে আমরা একে অপরের সান্নিধ্য উপভোগ করব, আর নতুন দিনের স্বপ্ন দেখব।</p>
+                
+                <p>তুমি কি আমার সাথে এই সুন্দর সকালগুলো কাটাতে চাও?</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="adventureStory" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>অ্যাডভেঞ্চার</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img src="images.jpg" alt="Adventure" class="modal-image">
+                <p>প্রিয়তমা, জীবন মানে শুধু বসে থাকা নয়, জীবন মানে অ্যাডভেঞ্চার! আমি চাই আমরা একসাথে নতুন নতুন জায়গা ঘুরে দেখি, নতুন অভিজ্ঞতা সংগ্রহ করি।</p>
+                
+                <p>পাহাড়ে ট্রেকিং করতে যাব, নদীতে রাফটিং করব, জঙ্গলে ক্যাম্পিং করব - সবই একসাথে। তুমি যদি ভয় পাও, আমি তোমার হাত ধরে রাখব। তুমি যদি ক্লান্ত হয়ে পড়ো, আমি তোমাকে সাহায্য করব।</p>
+                
+                <p>এই অ্যাডভেঞ্চারগুলো আমাদের বন্ধনকে আরো মজবুত করবে। আমরা একসাথে চ্যালেঞ্জ মোকাবেলা করব, আর বিজয়ের পর একসাথে আনন্দ করব।</p>
+                
+                <p>তুমি কি আমার সাথে এই রোমাঞ্চকর যাত্রায় যোগ দেবে?</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="final-message">
+        <h2>তুমি কি আমার জীবনের এই গল্পের অংশ হতে চাও?</h2>
+        <p>এই মুহূর্তগুলো শুধু ছবি নয়, হতে পারে আমাদের বাস্তবতা। তোমার একটি "হ্যাঁ" বলাই পারে আমাদের জীবনকে রূপান্তরিত করতে এই সুন্দর গল্পে।</p>
+        <p>আমি অপেক্ষায় থাকবো তোমার সাড়ার...
+            যদি তুমি ও আমাকে ভালো বাস তাহলে নিচের বাটনে ক্লিক করো 
+        </p>
+        <button class="love-button" id="loveButton">আমি ও তোমাকে ভালোবাসি😘</button>
+    </div>
+
+    <script>
+        // Floating hearts creation
+        function createHearts() {
+            const container = document.getElementById('floatingHearts');
+            const colors = ['#ff6b6b', '#ff8e8e', '#ffb3b3', '#ffd8d8'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-float');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = 4 + Math.random() * 8 + 's';
+                heart.style.fontSize = 15 + Math.random() * 25 + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Story modal functionality
+        const activityButtons = document.querySelectorAll('.activity-btn');
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close-btn');
+        
+        activityButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const storyType = this.getAttribute('data-story');
+                const modal = document.getElementById(`${storyType}Story`);
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Love button effect
+        document.getElementById('loveButton').addEventListener('click', function() {
+            // Create heart explosion
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createHeart(
+                        this.offsetLeft + this.offsetWidth/2,
+                        this.offsetTop + this.offsetHeight/2
+                    );
+                }, i * 30);
+            }
+            
+            // Show message
+            setTimeout(() => {
+                alert('ধন্যবাদ তোমার সাড়া দেওয়ার জন্য! ❤️\nআমি প্রতিজ্ঞা করছি, আমাদের প্রতিটি মুহূর্তকে আমি অসাধারণ করে তুলব। তোমাকে ভালোবাসি! শুধু একটা মিসড কল দাও🤞 -- তোমার অচিন মানুষ ❤️');
+            }, 1500);
+        });
+        
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.style.position = 'absolute';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.fontSize = `${Math.random() * 25 + 15}px`;
+            heart.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+            heart.style.pointerEvents = 'none';
+            heart.style.transform = 'translate(-50%, -50%)';
+            heart.style.zIndex = '100';
+            heart.style.animation = `explode ${Math.random() * 2 + 1}s ease-out forwards`;
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+
+        // Add style for explode animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes explode {
+                0% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(${Math.random() * 200 - 100}px, ${Math.random() * -200 - 100}px) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Typewriter effect for the first paragraph
+        const firstParagraph = document.querySelector('.message-section p:first-of-type');
+        const originalText = firstParagraph.textContent;
+        firstParagraph.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                firstParagraph.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, Math.random() * 50 + 20);
+            }
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            createHearts();
+            setTimeout(typeWriter, 1000);
+        });
+    </script>
+</body>
+</html>
